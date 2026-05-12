@@ -1,3 +1,13 @@
+// utils.h — Swift C++ interop bridge for LocalLLMClientLlamaC.
+//
+// Wrapped in `#ifdef __cplusplus` so the Clang module scanner can
+// skip C++ headers (<memory>, templates) when running in C-only mode.
+// Without this guard the scanner fails on consuming targets with
+// `'memory' file not found` even though cxxSettings is present —
+// the scan pass runs before language-mode flags resolve. Issue:
+// github.com/tattn/LocalLLMClient/issues/94.
+#ifdef __cplusplus
+
 #include <memory>
 
 #include "../common/chat.h"
@@ -34,3 +44,5 @@ common_chat_format get_chat_params_format(const llm_chat_params* params);
 // Parse a response using the pre-built parser params. Returns a message whose
 // tool_calls vector is populated when the response matches the grammar.
 common_chat_msg parse_chat_response(const llm_chat_params* params, const char* response, bool is_partial);
+
+#endif  // __cplusplus
